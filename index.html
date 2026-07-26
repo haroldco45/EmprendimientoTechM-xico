@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="description" content="Guía interactiva de oportunidades de emprendimiento tecnológico en México. Descubre 4 nichos potenciales y estrategias para comenzar tu negocio tech.">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Oportunidades de Emprendimiento Tech en México">
+    <meta property="og:description" content="Estrategia interactiva: PWAs para comercio, IA para PyMEs, contenido educativo y comercio electrónico. Descubre tu nicho y comienza hoy.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://haroldco45.github.io/emprendimiento-tech-app/">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=630&fit=crop">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Oportunidades de Emprendimiento Tech en México">
+    <meta name="twitter:description" content="4 nichos potenciales + estrategia de 30 días para comenzar tu negocio tecnológico.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=630&fit=crop">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="data:application/json,{%22name%22:%22Emprendimiento Tech MX%22,%22short_name%22:%22Tech MX%22,%22start_url%22:%22/%22,%22display%22:%22standalone%22,%22background_color%22:%22%23ffffff%22,%22theme_color%22:%22%236366f1%22,%22icons%22:[{%22src%22:%22data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect fill='%236366f1' width='192' height='192'/%3E%3Ctext x='50%' y='50%' font-size='100' fill='white' text-anchor='middle' dominant-baseline='middle' font-weight='bold'%3E%26%3C/text%3E%3C/svg%3E%22,%22sizes%22:%22192x192%22,%22type%22:%22image/svg+xml%22}]}">
+    
+    <title>Emprendimiento Tech México</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --bg: #f9fafb;
+            --bg-dark: #f3f4f6;
+            --text: #1f2937;
+            --text-light: #6b7280;
+            --border: #e5e7eb;
+            --white: #ffffff;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+        
+        .section {
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .section-title .icon {
+            font-size: 1.6rem;
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background: var(--white);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.1);
+            transform: translateY(-4px);
+        }
+        
+        .card-number {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            opacity: 0.2;
+        }
+        
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+        }
+        
+        .card-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        
+        .card-content {
+            font-size: 0.95rem;
+            color: var(--text);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .card.active .card-content {
+            max-height: 500px;
+        }
+        
+        .card-toggle {
+            font-size: 1.2rem;
+            color: var(--primary);
+            float: right;
+            transition: transform 0.3s ease;
+        }
+        
+        .card.active .card-toggle {
+            transform: rotate(180deg);
+        }
+        
+        .bullet-list {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+        
+        .bullet-list li {
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+        
+        .bullet-list strong {
+            color: var(--primary);
+        }
+        
+        .questions-container {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-left: 5px solid var(--warning);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .question-item {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--warning);
+        }
+        
+        .question-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .question-item strong {
+            color: var(--text);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .question-item p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+        
+        .recommendation {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border-left: 5px solid var(--primary);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .recommendation::before {
+            content: '⭐';
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 2rem;
+            opacity: 0.3;
+        }
+        
+        .recommendation h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .recommendation p {
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+        
+        .recommendation ul {
+            margin-left: 1.5rem;
+            color: var(--text);
+        }
+        
+        .recommendation li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: fit-content;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(99, 102, 241, 0.3);
+        }
+        
+        .timeline {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 2px solid var(--border);
+        }
+        
+        .timeline-item {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .timeline-marker {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .timeline-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 40px;
+            width: 2px;
+            height: calc(100% + 1.5rem);
+            background: var(--border);
+        }
+        
+        .timeline-content h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 3rem;
+        }
+        
+        .footer p {
+            margin-bottom: 0.5rem;
+        }
+        
+        .install-prompt {
+            background: linear-gradient(135deg, var(--secondary) 0%, #db2777 100%);
+            color: var(--white);
+            padding: 1rem;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+        
+        .install-prompt.show {
+            display: block;
+        }
+        
+        .install-prompt button {
+            background: var(--white);
+            color: var(--secondary);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-left: 1rem;
+        }
+        
+        .progress-bar {
+            height: 3px;
+            background: var(--border);
+            border-radius: 3px;
+            margin: 1.5rem 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            animation: progress 2s ease-in-out infinite;
+        }
+        
+        @keyframes progress {
+            0%, 100% { width: 30%; }
+            50% { width: 70%; }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.4rem;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 1.2rem;
+            }
+            
+            .recommendation {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚀 Emprendimiento Tech en México</h1>
+        <p>Tu guía interactiva para comenzar un negocio tecnológico</p>
+    </div>
+    
+    <div class="container">
+        <!-- Install Prompt -->
+        <div class="install-prompt" id="installPrompt">
+            <span>📱 Instala esta app en tu celular para acceder sin conexión</span>
+            <button onclick="installApp()">Instalar</button>
+        </div>
+        
+        <!-- Oportunidades -->
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">💡</span>
+                4 Oportunidades Principales
+            </div>
+            
+            <div class="card-grid">
+                <!-- Card 1 -->
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-number">1</div>
+                    <div class="card-title">Web Apps para Comercio Local</div>
+                    <div class="card-subtitle">PWAs e Herramientas Digitales</div>
+                    <div class="card-toggle">⬇️</div>
+                    <div class="card-content">
+                        <p><strong>El nicho:</strong> Menús digitales interactivos, catálogos con pedidos directos a WhatsApp, sistemas sencillos de control de inventario o agendas de citas.</p>
+                        <p><strong>Por qué funciona:</strong> La curva de aprendizaje es rápida con tecnologías web (HTML/CSS/JS), la inversión inicial es mínima y el valor percibido por el cliente local es alto.</p>
+                        <ul class="bullet-list">
+                            <li>📱 Restaurantes sin menú digital</li>
+                            <li>🛍️ Tiendas locales sin catálogo en línea</li>
+                            <li>📅 Servicios sin agenda automatizada</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-number">2</div>
+                    <div class="card-title">IA y Automatización para PyMEs</div>
+                    <div class="card-subtitle">Chatbots e Integración de Herramientas</div>
+                    <div class="card-toggle">⬇️</div>
+                    <div class="card-content">
+                        <p><strong>El nicho:</strong> Configurar chatbots interactivos para atención al cliente, automatización de respuestas en redes sociales (ManyChat, Make/Zapier) e integración de asistentes virtuales.</p>
+                        <p><strong>Por qué funciona:</strong> No requiere crear IA desde cero, sino <strong>conectar herramientas existentes</strong> para resolver un problema real a un dueño que no tiene tiempo de aprender.</p>
+                        <ul class="bullet-list">
+                            <li>🤖 ChatBots en WhatsApp/Facebook</li>
+                            <li>📲 Automatización de redes sociales</li>
+                            <li>🔗 Integración de plataformas</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-number">3</div>
+                    <div class="card-title">Contenido Educativo & Influencia</div>
+                    <div class="card-subtitle">TikTok, Reels, YouTube, Newsletters</div>
+                    <div class="card-toggle">⬇️</div>
+                    <div class="card-content">
+                        <p><strong>El nicho:</strong> Tutoriales cortos de herramientas digitales, recomendaciones de apps para productividad, análisis de tecnología accesible o enseñanza de habilidades digitales.</p>
+                        <p><strong>Por qué funciona:</strong> Posiciona como referente en su área, abre puertas a patrocinios, consultorías y venta de infoproductos (plantillas, guías, talleres).</p>
+                        <ul class="bullet-list">
+                            <li>🎬 Tutoriales en TikTok/Reels</li>
+                            <li>📚 Guías y plantillas digitales</li>
+                            <li>💰 Patrocinios y afiliados</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="card" onclick="toggleCard(this)">
+                    <div class="card-number">4</div>
+                    <div class="card-title">E-commerce de Nicho Tech</div>
+                    <div class="card-subtitle">Productos Especializados + Asesoría</div>
+                    <div class="card-toggle">⬇️</div>
+                    <div class="card-content">
+                        <p><strong>El nicho:</strong> Tienda en línea especializada en accesorios tecnológicos, gadgets para creadores de contenido, o productos de domótica (hogar inteligente).</p>
+                        <p><strong>Por qué funciona:</strong> El valor agregado no es solo el producto, sino la asesoría tecnológica para que el cliente sepa cómo usarlo.</p>
+                        <ul class="bullet-list">
+                            <li>🎮 Gadgets y accesorios tech</li>
+                            <li>📸 Equipos para creadores</li>
+                            <li>🏠 Domótica e IoT</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Preguntas Clave -->
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">❓</span>
+                Preguntas Clave para Definir tu Nicho
+            </div>
+            
+            <div class="questions-container">
+                <div class="question-item">
+                    <strong>1. ¿Cuál es tu fortaleza técnica?</strong>
+                    <p>¿Sabes programar HTML/CSS/JavaScript? ¿Eres mejor en diseño visual? ¿Experta en redes sociales? ¿O prefieres conectar herramientas existentes?</p>
+                </div>
+                
+                <div class="question-item">
+                    <strong>2. ¿A quién conoces bien?</strong>
+                    <p>¿Hay restaurantes, tiendas o servicios en tu barrio sin presencia digital? ¿Amigos con negocio que usan WhatsApp para todo?</p>
+                </div>
+                
+                <div class="question-item">
+                    <strong>3. ¿Cuánto capital inicial tienes?</strong>
+                    <p><strong>Opción A:</strong> Gratis/casi gratis (HTML + GitHub Pages)<br><strong>Opción B:</strong> Bajo (~$50-100/mes para hosting)<br><strong>Opción C:</strong> Moderado (~$200+/mes)</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recomendación -->
+        <div class="section">
+            <div class="recommendation">
+                <h3>🎯 Mi Recomendación: Comienza Aquí</h3>
+                <p><strong>Si estás comenzando y no tienes inversión grande:</strong></p>
+                
+                <h4 style="color: var(--primary); margin-top: 1rem;">Menús Digitales Interactivos para Restaurantes Locales</h4>
+                
+                <ul>
+                    <li>✅ <strong>Fácil de vender:</strong> Los dueños entienden el valor al instante</li>
+                    <li>✅ <strong>Fácil de hacer:</strong> HTML + CSS + un poco de JS (2-3 días por proyecto)</li>
+                    <li>✅ <strong>Precio accesible:</strong> $50-150 USD por cliente</li>
+                    <li>✅ <strong>Escalable:</strong> Hacer 10 es casi lo mismo que hacer 1</li>
+                    <li>✅ <strong>Bajo costo:</strong> GitHub Pages o Netlify (GRATIS)</li>
+                </ul>
+                
+                <button class="cta-button" onclick="window.open('https://github.com')">
+                    📂 Ver Plantilla en GitHub
+                </button>
+            </div>
+        </div>
+        
+        <!-- Plan de 30 Días -->
+        <div class="section">
+            <div class="section-title">
+                <span class="icon">📅</span>
+                Plan de los Próximos 30 Días
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker">1</div>
+                    <div class="timeline-content">
+                        <h4>Días 1-5: Investigación & Validación</h4>
+                        <p>Identifica 5 restaurantes o tiendas locales sin menú digital. Habla con sus dueños, entiende sus necesidades y presupuesto.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker">2</div>
+                    <div class="timeline-content">
+                        <h4>Días 6-12: Crea tu Primer Prototipo</h4>
+                        <p>Desarrolla tu primer menú digital interactivo. Úsalo con uno de esos restaurantes (incluso de prueba). Aprende qué funciona y qué no.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker">3</div>
+                    <div class="timeline-content">
+                        <h4>Días 13-20: Primer Cliente Real</h4>
+                        <p>Cierra tu primer cliente pagado (aunque sea por un precio bajo). Entrega el proyecto, escucha feedback, documenta todo.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker">4</div>
+                    <div class="timeline-content">
+                        <h4>Días 21-30: Refina & Escala</h4>
+                        <p>Con lo aprendido, mejora tu proceso. Busca 2-3 clientes más. Comienza a crear contenido (TikTok/Instagram) del proceso.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Próximos Pasos -->
+        <div class="section" style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-radius: 12px; padding: 2rem;">
+            <h3 style="color: var(--success); margin-bottom: 1rem;">🚀 Próximos Pasos</h3>
+            <ol style="padding-left: 2rem; color: var(--text);">
+                <li style="margin-bottom: 0.75rem;"><strong>Reflexiona sobre las 3 preguntas clave</strong> de arriba. Anota tus respuestas.</li>
+                <li style="margin-bottom: 0.75rem;"><strong>Camina por tu barrio/ciudad</strong> e identifica potenciales clientes (restaurantes, tiendas, servicios).</li>
+                <li style="margin-bottom: 0.75rem;"><strong>Aprende lo básico de HTML/CSS</strong> si aún no lo sabes (hay tutoriales gratis en YouTube).</li>
+                <li><strong>Conecta conmigo</strong> cuando tengas claras tus respuestas y listo para armar tu plan específico.</li>
+            </ol>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>📱 Esta app es instalable — úsala en tu teléfono sin conexión a internet</p>
+        <p><strong>Desarrollada por Vibras Positivas HM — Derechos de Autor Reservados</strong></p>
+        <p style="margin-top: 1rem; font-size: 0.8rem;">Última actualización: Julio 2026</p>
+    </div>
+    
+    <script>
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            const swCode = `
+                self.addEventListener('install', e => {
+                    e.waitUntil(
+                        caches.open('emprendimiento-tech-v1').then(cache => {
+                            return cache.addAll(['/']);
+                        })
+                    );
+                });
+                
+                self.addEventListener('fetch', e => {
+                    e.respondWith(
+                        caches.match(e.request).then(response => {
+                            return response || fetch(e.request);
+                        }).catch(() => {
+                            return caches.match('/');
+                        })
+                    );
+                });
+            `;
+            
+            const blob = new Blob([swCode], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(blob);
+            navigator.serviceWorker.register(swUrl).catch(err => console.log('SW error:', err));
+        }
+        
+        // Toggle Card Content
+        function toggleCard(element) {
+            element.classList.toggle('active');
+        }
+        
+        // Install Prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installPrompt').classList.add('show');
+        });
+        
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(choiceResult => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('App instalada');
+                    }
+                    deferredPrompt = null;
+                    document.getElementById('installPrompt').classList.remove('show');
+                });
+            }
+        }
+        
+        // Smooth scroll on load
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '1';
+        });
+    </script>
+</body>
+</html>
